@@ -22,18 +22,29 @@ async function buscarProdutos() {
   }
 }
 
- function filtrarProdutos() {
-      const categoria =
-        document.getElementById("categoria").value;
+function filtrarProdutos() {
+  const categoria =
+    document.getElementById("categoria").value;
 
-      const produtosFiltrados =
-        categoria === "all"
-          ? listaProdutos
-          : listaProdutos.filter(function (produto) {
-              return produto.category === categoria;
-            });
+  const textoPesquisa =
+    document.getElementById("pesquisa").value
+      .trim()
+      .toLowerCase();
 
-    exibirProdutos(produtosFiltrados);
+  const produtosFiltrados = listaProdutos.filter(
+    function (produto) {
+      const correspondeCategoria =
+        categoria === "all" ||
+        produto.category === categoria;
+
+      const correspondePesquisa =
+        produto.title.toLowerCase().includes(textoPesquisa);
+
+      return correspondeCategoria && correspondePesquisa;
+    }
+  );
+
+  exibirProdutos(produtosFiltrados);
 }
 
 function exibirProdutos(produtos) {
@@ -105,6 +116,13 @@ const seletorCategoria =
 
 seletorCategoria.addEventListener(
   "change",
+  filtrarProdutos
+);
+const campoPesquisa =
+  document.getElementById("pesquisa");
+
+campoPesquisa.addEventListener(
+  "input",
   filtrarProdutos
 );
 buscarProdutos();
